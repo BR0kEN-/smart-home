@@ -48,9 +48,9 @@ Applied on narrow screens (phones) only. Otherwise, stays at the top.
            order: 2;
            flex: none;
            z-index: 10;
+           font-size: var(--ha-font-size-xl) !important;
            height: calc(var(--header-height) + var(--safe-area-inset-bottom)) !important;
-           padding-top: unset !important;
-           padding-bottom: var(--safe-area-inset-bottom) !important;
+           padding: 0 calc(4px + var(--safe-area-inset-right)) var(--safe-area-inset-bottom) calc(4px + var(--safe-area-inset-left)) !important;
            box-shadow: var(--bar-box-shadow) !important;
            border-bottom: 0 !important;
            --mdc-icon-size: 24px;
@@ -62,6 +62,9 @@ Applied on narrow screens (phones) only. Otherwise, stays at the top.
            height: auto !important;
            padding-top: var(--safe-area-inset-top, 0px) !important;
            padding-bottom: 0 !important;
+         }
+         :host([narrow]) .header .main-title {
+           margin-inline-start: var(--ha-space-2);
          }
      uix-root-yaml: |
        .: |
