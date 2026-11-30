@@ -18,7 +18,7 @@ Applied on narrow screens (phones) only. Otherwise, stays at the top.
 
 ## Known Limitations
 
-- The solution is mostly for the user dashboards, hence won't work in sections like `Calendar`, `File Editor`, `HACS`, etc. The `Energy` is covered though.
+- The solution is for the user dashboards, apps (aka addons), and `Energy` dashboard.
 
 ## How To
 
@@ -38,6 +38,31 @@ Applied on narrow screens (phones) only. Otherwise, stays at the top.
        dark: {}
      bubble-border-radius: "var(--ha-card-border-radius, var(--ha-border-radius-lg))"
      uix-theme: downheader
+     uix-app-yaml: |
+       .: |
+         :host([narrow]) {
+           display: flex !important;
+           flex-direction: column;
+         }
+         :host([narrow]) .header {
+           order: 2;
+           flex: none;
+           z-index: 10;
+           height: calc(var(--header-height) + var(--safe-area-inset-bottom)) !important;
+           padding-top: unset !important;
+           padding-bottom: var(--safe-area-inset-bottom) !important;
+           box-shadow: var(--bar-box-shadow) !important;
+           border-bottom: 0 !important;
+           --mdc-icon-size: 24px;
+         }
+         :host([narrow]) .header + iframe {
+           order: 1;
+           flex: 1;
+           min-height: 0;
+           height: auto !important;
+           padding-top: var(--safe-area-inset-top, 0px) !important;
+           padding-bottom: 0 !important;
+         }
      uix-root-yaml: |
        .: |
          .narrow .header {
